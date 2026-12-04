@@ -284,13 +284,7 @@ try{
 roomId=c;slot="b";
 const p=profile();
 const playerRef=ref(db,`rooms/${c}/players/b`);
-const existing=await get(playerRef);
-if(existing.exists()&&existing.val().uid!==uid){
-alert("이미 두 명이 참여한 방이에요.");return
-}
-if(!existing.exists()){
 await set(playerRef,{uid,name:p.name,mbti:p.mbti});
-}
 const snap=await get(ref(db,"rooms/"+c));
 if(!snap.exists()){alert("방을 찾을 수 없어요.");return}
 if(snap.val().players?.a?.uid===uid){
