@@ -1,98 +1,577 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>LOVE MATCH 2.0</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOVE MATCH | 우리 사이의 케미</title>
 <style>
-:root{--pink:#e78db9;--pink2:#f8dce9;--lav:#aaa0e8;--ink:#493d52;--muted:#8b8192;--paper:#fffafd;--line:#f0e4ee;--green:#75b99a;--shadow:0 14px 40px #8c66851a}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff5fa,#f5f2ff 60%,#fff9f1);font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh}.wrap{max-width:760px;margin:auto;padding:22px 16px 60px}.hero{text-align:center;padding:24px 12px 20px}.logo{font-size:12px;letter-spacing:5px;color:#bd77a2;font-weight:800}.hero h1{font-size:clamp(34px,8vw,54px);letter-spacing:-2px;margin:8px 0;color:#cf78a5}.hero p{color:var(--muted);margin:0}.card{background:#ffffffed;border:1px solid #fff;border-radius:24px;padding:22px;box-shadow:var(--shadow);margin:14px 0}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.stack{display:grid;gap:12px}h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}label{font-size:13px;font-weight:700;display:block;margin:10px 0 6px}input,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:14px;font:inherit;background:#fff;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--pink)}button{border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:750;cursor:pointer;background:linear-gradient(110deg,#e993bd,#aaa0e8);color:white;box-shadow:0 7px 18px #c58bbd30}button.secondary{background:#f5edf5;color:#755f79;box-shadow:none}button.ghost{background:transparent;color:#a36c91;box-shadow:none;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.btnrow{display:flex;gap:9px;flex-wrap:wrap}.btnrow button{flex:1}.choice{width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;margin:6px 0;padding:15px;border-radius:15px}.choice.selected{border:2px solid var(--pink);background:#fff4f9;color:#9c527c}.pill{display:inline-block;padding:6px 10px;border-radius:30px;background:#f8e8f1;color:#a35e86;font-size:12px;font-weight:750}.progress{height:8px;background:#f2eaf2;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#e993bd,#aaa0e8);width:0;transition:.25s}.qnum{color:#b0789b;font-size:12px;font-weight:800;letter-spacing:1px}.question{font-size:22px;line-height:1.45;margin:10px 0 18px;letter-spacing:-.6px}.score{font-size:54px;font-weight:900;color:#d47eaa;line-height:1}.meter{height:9px;border-radius:20px;background:#f2eaf2;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#e993bd,#aaa0e8);border-radius:20px}.stat{padding:13px;background:#fff7fb;border-radius:15px}.stat strong{font-size:19px;color:#bd6f9b}.divider{height:1px;background:var(--line);margin:16px 0}.notice{padding:12px 14px;background:#f8f4ff;border-radius:13px;color:#766b91;font-size:13px;line-height:1.55}.code{font-size:27px;letter-spacing:7px;font-weight:900;color:#b96693;text-align:center;padding:12px}.small{font-size:12px}.tag{font-size:11px;padding:4px 8px;background:#f1edf9;border-radius:20px;color:#8273ae}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.resultgrid .stat{min-width:0}@media(max-width:480px){.card{padding:18px;border-radius:20px}.wrap{padding:12px 12px 40px}.question{font-size:20px}.hero{padding-top:18px}.resultgrid{grid-template-columns:1fr 1fr}}
+:root{
+--pink:#e58db8;--purple:#a79be4;--ink:#493d52;
+--muted:#8d8294;--line:#f0e4ee;--paper:#fffafd;
+}
+*{box-sizing:border-box}
+body{
+margin:0;color:var(--ink);
+font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;
+background:linear-gradient(145deg,#fff4f9,#f3f0ff 65%,#fff9f1);
+min-height:100vh
+}
+.wrap{max-width:720px;margin:auto;padding:18px 15px 55px}
+.hero{text-align:center;padding:25px 10px}
+.logo{font-size:11px;letter-spacing:5px;color:#bb78a0;font-weight:900}
+h1{font-size:clamp(36px,9vw,54px);letter-spacing:-2px;color:#d17fa9;margin:8px 0}
+.hero p,.muted{color:var(--muted);font-size:13px}
+.card{
+background:#ffffffed;border:1px solid white;border-radius:23px;
+padding:22px;margin:14px 0;box-shadow:0 14px 40px #8c66851a
+}
+.hidden{display:none!important}
+h2{font-size:21px;margin:0 0 9px}
+h3{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}
+input,select{
+width:100%;padding:14px;border:1px solid var(--line);
+border-radius:13px;background:white;color:var(--ink);font:inherit
+}
+button{
+border:0;border-radius:14px;padding:14px 17px;
+font:inherit;font-weight:800;cursor:pointer;
+background:linear-gradient(110deg,var(--pink),var(--purple));
+color:white;box-shadow:0 7px 18px #c58bbd30
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#f4edf6;color:#765f7b;box-shadow:none}
+button.outline{background:white;color:#a36c91;border:1px solid var(--line);box-shadow:none}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btnrow button{flex:1}
+.pill{
+display:inline-block;background:#f8e8f1;color:#a35e86;
+border-radius:30px;padding:6px 10px;font-size:12px;font-weight:800
+}
+.notice{
+background:#f8f4ff;border-radius:13px;padding:13px;
+font-size:13px;line-height:1.65;color:#766b91
+}
+.divider{height:1px;background:var(--line);margin:17px 0}
+.code{font-size:30px;letter-spacing:7px;text-align:center;font-weight:950;color:#bd6f9b;padding:12px}
+.progress{height:8px;border-radius:20px;background:#f1eaf2;overflow:hidden;margin:13px 0 20px}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--pink),var(--purple));transition:.2s}
+.qnum{font-size:12px;letter-spacing:1px;color:#b0789b;font-weight:850}
+.question{font-size:22px;line-height:1.5;margin:12px 0 18px;letter-spacing:-.5px}
+.choice{
+width:100%;text-align:left;background:white;color:var(--ink);
+border:1px solid var(--line);box-shadow:none;margin:5px 0;padding:15px
+}
+.choice.selected{border:2px solid var(--pink);background:#fff4f9;color:#9c527c}
+.stat{background:#fff7fb;padding:14px;border-radius:15px}
+.stat strong{font-size:20px;color:#bd6f9b}
+.stack{display:grid;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.small{font-size:12px}
+.score{font-size:55px;line-height:1.1;font-weight:950;color:#d47eaa}
+.meter{height:8px;background:#f1eaf2;border-radius:20px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--purple))}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.center{text-align:center}
+@media(max-width:480px){.card{padding:18px}.question{font-size:20px}.wrap{padding:10px 12px 40px}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="hero"><div class="logo">TWO HEARTS, ONE GAME</div><h1>LOVE MATCH</h1><p>우리 사이, 얼마나 잘 알고 있을까?</p></header>
-<section id="setup" class="card">
- <h2>💗 우리만의 게임 만들기</h2><p class="muted">각자 휴대폰으로 접속해 같은 방에서 플레이해요.</p>
- <label>게임 모드</label><select id="mode"><option value="커플">💗 커플 모드</option><option value="우정">💛 우정 모드</option><option value="썸">💌 썸 모드</option></select>
- <label>내 닉네임</label><input id="name" maxlength="12" placeholder="예: 지니" autocomplete="nickname">
- <label>내 MBTI</label><select id="mbti"></select>
- <div class="divider"></div><div class="btnrow"><button id="createBtn">새 게임방 만들기</button><button class="secondary" id="joinToggle">초대 코드로 입장</button></div>
- <div id="joinBox" class="hidden"><label>초대 코드 6자리</label><input id="roomInput" maxlength="6" placeholder="예: A7K2PQ" style="text-transform:uppercase"><button id="joinBtn" style="width:100%;margin-top:10px">게임 참여하기</button></div>
- <p class="notice" style="margin-top:16px">※ Firebase 설정이 필요해요. 아래 코드의 FIREBASE_CONFIG를 본인의 Firebase 프로젝트 설정값으로 교체해야 실시간 멀티플레이가 작동합니다.</p>
-</section>
-<section id="lobby" class="card hidden"><div class="row between"><span class="pill">GAME ROOM</span><span id="roomStatus" class="muted">상대방 기다리는 중</span></div><div class="code" id="roomCode">------</div><p class="muted" style="text-align:center">상대방에게 초대 코드를 보내주세요.</p><div id="players" class="stack"></div><div class="divider"></div><button id="startBtn" style="width:100%" disabled>두 사람이 모이면 시작하기</button><p class="muted small" id="lobbyHint" style="text-align:center">두 플레이어가 입장하면 게임을 시작할 수 있어요.</p></section>
-<section id="game" class="card hidden"><div class="row between"><span class="pill" id="phasePill">PERSONAL TEST</span><span class="muted" id="counter">1 / 20</span></div><div class="progress"><span id="bar"></span></div><div class="qnum" id="qCategory"></div><div class="question" id="qText"></div><div id="choices"></div><div class="row between" style="margin-top:14px"><span class="muted small" id="savedStatus">답을 선택해 주세요.</span><button id="nextBtn" disabled>다음 질문</button></div></section>
-<section id="waiting" class="card hidden" style="text-align:center"><div style="font-size:42px">🌷</div><h2 id="waitingTitle">답변 저장 완료!</h2><p class="muted" id="waitingText">상대방이 답변을 마칠 때까지 기다려 주세요.</p><div class="progress"><span id="waitBar"></span></div><p id="waitCount" class="pill">상대방 진행 상황 확인 중</p></section>
-<section id="results" class="hidden"></section>
-<section id="telepathy" class="card hidden"><div class="row between"><span class="pill">TELEPATHY MISSION</span><span id="teleCounter" class="muted">1 / 5</span></div><div class="progress"><span id="teleBar"></span></div><div class="qnum">상대방의 선택을 맞혀 보세요!</div><div class="question" id="teleText"></div><div id="teleChoices"></div><div class="row between" style="margin-top:14px"><span class="muted small" id="teleStatus">예상 답변을 선택해 주세요.</span><button id="teleNext" disabled>다음 미션</button></div></section>
-<section id="final" class="hidden"></section>
-<footer class="muted small" style="text-align:center;padding:20px 4px">LOVE MATCH · 재미와 자기 이해를 위한 콘텐츠이며 MBTI는 관계의 성패를 예측하지 않아요.</footer>
-</main>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getDatabase, ref, set, get, update, onValue, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+<body>
+<main class="wrap">
 
-// 1) Firebase 콘솔 > 프로젝트 설정 > 내 앱 > SDK 설정에서 아래 값을 교체하세요.
-const FIREBASE_CONFIG = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  databaseURL: 'https://YOUR_PROJECT-default-rtdb.firebaseio.com',
-  projectId: 'YOUR_PROJECT',
-  storageBucket: 'YOUR_PROJECT.appspot.com',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+<header class="hero">
+<div class="logo">TWO HEARTS, ONE GAME</div>
+<h1>LOVE MATCH</h1>
+<p>우리 사이, 얼마나 잘 알고 있을까?</p>
+</header>
+
+<section id="setup" class="card">
+<h2>💗 나의 게임 시작하기</h2>
+<p class="muted">각자 원하는 시간에 접속해서 플레이할 수 있어요.</p>
+
+<label>게임 모드</label>
+<select id="mode">
+<option value="커플">💗 커플</option>
+<option value="우정">💛 우정</option>
+<option value="썸">💌 썸</option>
+</select>
+
+<label>닉네임</label>
+<input id="name" maxlength="12" placeholder="나를 나타내는 이름">
+
+<label>나의 MBTI</label>
+<select id="mbti"></select>
+
+<div class="btnrow">
+<button id="createBtn">새 게임방 만들기</button>
+<button id="showJoin" class="secondary">초대 코드 입력</button>
+</div>
+
+<div id="joinBox" class="hidden">
+<label>초대 코드 6자리</label>
+<input id="roomInput" maxlength="6" placeholder="예: A7K2PQ" style="text-transform:uppercase">
+<button id="joinBtn" style="width:100%;margin-top:10px">초대받은 방 입장</button>
+</div>
+
+<div class="divider"></div>
+<div id="resumeBox" class="hidden notice">
+이전에 참여한 게임이 있어요.
+<button id="resumeBtn" class="secondary" style="width:100%;margin-top:10px">이어서 진행하기</button>
+</div>
+
+<div class="notice" style="margin-top:12px">
+게임은 각자 따로 진행해요. 먼저 완료한 사람은 나가도 괜찮아요. 상대방이 완료하면 두 사람의 결과가 공개됩니다.
+</div>
+</section>
+
+<section id="room" class="card hidden">
+<div class="row">
+<span class="pill">MY GAME ROOM</span>
+<span id="roomMode" class="muted"></span>
+</div>
+<div class="code" id="roomCode">------</div>
+<div class="btnrow">
+<button id="copyInvite">초대 링크 복사</button>
+<button id="copyCode" class="secondary">코드 복사</button>
+</div>
+<div class="divider"></div>
+<h3>우리의 진행 상황</h3>
+<div id="roomPlayers" class="stack"></div>
+<div class="notice" style="margin-top:14px">
+각자 게임을 완료하면 자동으로 결과가 공개돼요. 상대방이 아직 진행 중이라면 나중에 다시 접속해 주세요.
+</div>
+<div class="btnrow">
+<button id="continueBtn">내 게임 시작 / 이어하기</button>
+<button id="checkResultBtn" class="secondary">결과 확인</button>
+</div>
+<button id="leaveBtn" class="outline" style="width:100%;margin-top:10px">나중에 이어서 하기</button>
+</section>
+
+<section id="game" class="card hidden">
+<div class="row">
+<span class="pill" id="phaseLabel">MY TEST</span>
+<span class="muted" id="counter"></span>
+</div>
+<div class="progress"><span id="bar"></span></div>
+<div class="qnum" id="category"></div>
+<div class="question" id="question"></div>
+<div id="choices"></div>
+<div class="row" style="margin-top:14px">
+<span id="saveStatus" class="muted small">답을 선택해 주세요.</span>
+<button id="nextBtn" disabled>다음</button>
+</div>
+</section>
+
+<section id="complete" class="card hidden center">
+<div style="font-size:44px">🌷</div>
+<h2>나의 답변 완료!</h2>
+<p id="completeText" class="muted">상대방이 게임을 완료하면 결과가 공개돼요.</p>
+<div class="progress"><span id="completeBar"></span></div>
+<div id="completeStatus" class="pill"></div>
+<button id="toRoom" style="width:100%;margin-top:16px">게임방으로 돌아가기</button>
+</section>
+
+<section id="results" class="hidden"></section>
+
+<footer class="muted small center" style="padding:20px">
+LOVE MATCH · 재미와 대화를 위한 심리 게임
+</footer>
+</main>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInAnonymously,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getDatabase,ref,set,get,update,onValue}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const FIREBASE_CONFIG={
+apiKey:"AIzaSyBONtnYbivJSOYp34OowxctH6CT3QOceLs",
+authDomain:"love-match-eb969.firebaseapp.com",
+databaseURL:"https://love-match-eb969-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"love-match-eb969",
+storageBucket:"love-match-eb969.firebasestorage.app",
+messagingSenderId:"697866982399",
+appId:"1:697866982399:web:b53702b7b36c4cbc63cdca"
 };
-const configured = !Object.values(FIREBASE_CONFIG).some(v => String(v).includes('YOUR_'));
-let db=null, roomId=null, playerId=null, mySlot=null, roomData=null, unsubscribe=null, currentPhase='personal', qIndex=0, tIndex=0, selected=null;
-const $=id=>document.getElementById(id); const MBTIS=['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
-$('mbti').innerHTML=MBTIS.map(x=>`<option>${x}</option>`).join('');
+
+const app=initializeApp(FIREBASE_CONFIG);
+const auth=getAuth(app);
+const db=getDatabase(app);
+let uid=null,roomId=null,slot=null,roomData=null;
+let answers={},predictions={},phase="personal",index=0,selected=null;
+let unsubscribe=null;
+
+const $=id=>document.getElementById(id);
+const MBTIS=["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+$("mbti").innerHTML=MBTIS.map(x=>`<option>${x}</option>`).join("");
+
 const questions=[
-['데이트 탐험','갑자기 주말 하루가 비었다! 가장 먼저 하고 싶은 일은?',['새로운 장소를 찾아 즉흥적으로 떠난다.','미리 저장해 둔 맛집과 코스를 확인한다.','집에서 함께 쉬며 여유를 즐긴다.','상대방에게 하고 싶은 일을 물어본다.']],
-['데이트 탐험','여행 중 예상치 못한 일정 변경이 생겼다.',['오히려 좋아! 새로운 코스를 찾아본다.','가능한 대안을 빠르게 정리한다.','일단 아쉬운 마음부터 나눈다.','잠깐 쉬면서 상황을 지켜본다.']],
-['데이트 탐험','기념일을 준비한다면?',['깜짝 이벤트와 특별한 경험','취향을 반영한 실용적인 선물','손편지와 진심 어린 대화','함께 보내는 시간을 정성껏 계획']],
-['데이트 탐험','함께 식당을 고를 때 나는?',['새로 생긴 핫플을 도전한다.','검증된 맛집과 후기를 찾아본다.','상대가 먹고 싶은 메뉴를 우선한다.','그날 기분에 따라 정한다.']],
-['마음 읽기','힘든 하루를 보낸 내가 가장 듣고 싶은 말은?',['무슨 일이 있었는지 말해 봐.','오늘 정말 고생 많았어.','내가 도와줄 수 있는 게 있을까?','아무 말 없이 꼭 안아 줄게.']],
-['마음 읽기','상대방이 좋은 소식을 전하면?',['함께 크게 기뻐하고 축하한다.','어떤 일이 있었는지 자세히 묻는다.','다음 계획과 가능성을 이야기한다.','작은 선물이나 이벤트를 준비한다.']],
-['마음 읽기','애정을 가장 잘 느끼는 순간은?',['자주 연락하고 일상을 공유할 때','말보다 행동으로 챙겨 줄 때','진심을 담아 칭찬해 줄 때','함께 집중해서 시간을 보낼 때']],
-['마음 읽기','연락이 평소보다 뜸해졌다면?',['무슨 일이 있는지 바로 물어본다.','바쁜가 보다 생각하고 기다린다.','나도 내 일상을 보내며 여유를 둔다.','서운한 마음을 솔직히 표현한다.']],
-['위기 탈출','의견이 달라 다툼이 생겼다.',['각자 생각을 정리한 뒤 대화한다.','바로 이야기하며 해결책을 찾는다.','먼저 감정을 충분히 공감한다.','잠시 분위기를 환기하고 다시 이야기한다.']],
-['위기 탈출','상대방이 내 말에 서운함을 느꼈다고 한다.',['어떤 부분이 그랬는지 구체적으로 듣는다.','우선 미안하다고 말하고 마음을 살핀다.','내 의도도 차분하게 설명한다.','다음에는 어떻게 하면 좋을지 함께 정한다.']],
-['위기 탈출','약속 시간에 상대방이 늦는다면?',['도착 예정 시간을 확인한다.','괜찮다고 말하고 기다린다.','다음부터는 미리 알려 달라고 한다.','기다리는 동안 다른 일을 한다.']],
-['위기 탈출','갈등이 해결된 뒤 가장 중요한 것은?',['같은 일이 반복되지 않을 방법','서로의 마음을 다시 확인하는 것','평소처럼 편안하게 지내는 것','함께 배운 점을 정리하는 것']],
-['생활 리듬','함께 보내는 이상적인 저녁은?',['각자 할 일을 하다가 함께 대화한다.','하루 있었던 일을 길게 나눈다.','같이 취미나 콘텐츠를 즐긴다.','맛있는 음식을 먹으며 산책한다.']],
-['생활 리듬','공동 지출을 관리한다면?',['항목별 예산을 정해 관리한다.','큰 지출만 함께 상의한다.','상황에 맞춰 유연하게 조정한다.','각자 부담할 부분을 명확히 한다.']],
-['생활 리듬','함께 무언가를 결정할 때 나는?',['장단점을 비교해 결론을 낸다.','서로의 마음이 편한 쪽을 찾는다.','일단 시도하고 조정한다.','충분히 생각할 시간을 갖는다.']],
-['미래 설계','앞으로 함께 배우고 싶은 것은?',['새로운 취미나 창작 활동','운동이나 생활 습관 만들기','여행과 문화 경험','돈 관리나 실용적인 기술']],
-['미래 설계','둘의 목표가 서로 다르다면?',['공통 목표를 새롭게 설계한다.','각자의 목표를 존중하며 응원한다.','우선순위를 정해 하나씩 실행한다.','시간을 두고 충분히 대화한다.']],
-['미래 설계','함께 살 공간을 꾸민다면?',['수납과 동선이 편리한 실용적인 집','취향이 드러나는 개성 있는 공간','아늑하고 편안한 휴식 공간','함께 고른 소품이 가득한 공간']],
-['미래 설계','바쁜 시기가 찾아오면?',['일정을 공유하고 역할을 나눈다.','서로에게 필요한 도움을 묻는다.','각자 집중할 시간을 확보한다.','짧더라도 함께하는 시간을 지킨다.']],
-['미래 설계','우리 관계에서 가장 키우고 싶은 것은?',['서로를 믿는 안정감','새로운 경험과 설렘','솔직하고 깊은 대화','함께 성장하는 동료애']]
+["데이트 탐험","갑자기 주말 하루가 비었다! 가장 먼저 하고 싶은 일은?",["새로운 장소를 찾아 즉흥적으로 떠난다.","미리 저장해 둔 맛집과 코스를 확인한다.","집에서 함께 쉬며 여유를 즐긴다.","상대방에게 하고 싶은 일을 물어본다."]],
+["데이트 탐험","여행 중 예상치 못한 일정 변경이 생겼다.",["오히려 좋아! 새로운 코스를 찾아본다.","가능한 대안을 빠르게 정리한다.","일단 아쉬운 마음부터 나눈다.","잠깐 쉬면서 상황을 지켜본다."]],
+["데이트 탐험","기념일을 준비한다면?",["깜짝 이벤트와 특별한 경험","취향을 반영한 실용적인 선물","손편지와 진심 어린 대화","함께 보내는 시간을 정성껏 계획"]],
+["데이트 탐험","함께 식당을 고를 때 나는?",["새로 생긴 핫플을 도전한다.","검증된 맛집과 후기를 찾아본다.","상대가 먹고 싶은 메뉴를 우선한다.","그날 기분에 따라 정한다."]],
+["마음 읽기","힘든 하루를 보낸 내가 가장 듣고 싶은 말은?",["무슨 일이 있었는지 말해 봐.","오늘 정말 고생 많았어.","내가 도와줄 수 있는 게 있을까?","아무 말 없이 꼭 안아 줄게."]],
+["마음 읽기","상대방이 좋은 소식을 전하면?",["함께 크게 기뻐하고 축하한다.","어떤 일이 있었는지 자세히 묻는다.","다음 계획과 가능성을 이야기한다.","작은 선물이나 이벤트를 준비한다."]],
+["마음 읽기","애정을 가장 잘 느끼는 순간은?",["자주 연락하고 일상을 공유할 때","말보다 행동으로 챙겨 줄 때","진심을 담아 칭찬해 줄 때","함께 집중해서 시간을 보낼 때"]],
+["마음 읽기","연락이 평소보다 뜸해졌다면?",["무슨 일이 있는지 바로 물어본다.","바쁜가 보다 생각하고 기다린다.","나도 내 일상을 보내며 여유를 둔다.","서운한 마음을 솔직히 표현한다."]],
+["위기 탈출","의견이 달라 다툼이 생겼다.",["각자 생각을 정리한 뒤 대화한다.","바로 이야기하며 해결책을 찾는다.","먼저 감정을 충분히 공감한다.","잠시 분위기를 환기하고 다시 이야기한다."]],
+["위기 탈출","상대방이 내 말에 서운함을 느꼈다고 한다.",["어떤 부분이 그랬는지 구체적으로 듣는다.","우선 미안하다고 말하고 마음을 살핀다.","내 의도도 차분하게 설명한다.","다음에는 어떻게 하면 좋을지 함께 정한다."]],
+["위기 탈출","약속 시간에 상대방이 늦는다면?",["도착 예정 시간을 확인한다.","괜찮다고 말하고 기다린다.","다음부터는 미리 알려 달라고 한다.","기다리는 동안 다른 일을 한다."]],
+["위기 탈출","갈등이 해결된 뒤 가장 중요한 것은?",["같은 일이 반복되지 않을 방법","서로의 마음을 다시 확인하는 것","평소처럼 편안하게 지내는 것","함께 배운 점을 정리하는 것"]],
+["생활 리듬","함께 보내는 이상적인 저녁은?",["각자 할 일을 하다가 함께 대화한다.","하루 있었던 일을 길게 나눈다.","같이 취미나 콘텐츠를 즐긴다.","맛있는 음식을 먹으며 산책한다."]],
+["생활 리듬","공동 지출을 관리한다면?",["항목별 예산을 정해 관리한다.","큰 지출만 함께 상의한다.","상황에 맞춰 유연하게 조정한다.","각자 부담할 부분을 명확히 한다."]],
+["생활 리듬","함께 무언가를 결정할 때 나는?",["장단점을 비교해 결론을 낸다.","서로의 마음이 편한 쪽을 찾는다.","일단 시도하고 조정한다.","충분히 생각할 시간을 갖는다."]],
+["미래 설계","앞으로 함께 배우고 싶은 것은?",["새로운 취미나 창작 활동","운동이나 생활 습관 만들기","여행과 문화 경험","돈 관리나 실용적인 기술"]],
+["미래 설계","둘의 목표가 서로 다르다면?",["공통 목표를 새롭게 설계한다.","각자의 목표를 존중하며 응원한다.","우선순위를 정해 하나씩 실행한다.","시간을 두고 충분히 대화한다."]],
+["미래 설계","함께 살 공간을 꾸민다면?",["수납과 동선이 편리한 실용적인 집","취향이 드러나는 개성 있는 공간","아늑하고 편안한 휴식 공간","함께 고른 소품이 가득한 공간"]],
+["미래 설계","바쁜 시기가 찾아오면?",["일정을 공유하고 역할을 나눈다.","서로에게 필요한 도움을 묻는다.","각자 집중할 시간을 확보한다.","짧더라도 함께하는 시간을 지킨다."]],
+["미래 설계","우리 관계에서 가장 키우고 싶은 것은?",["서로를 믿는 안정감","새로운 경험과 설렘","솔직하고 깊은 대화","함께 성장하는 동료애"]]
 ];
-const teleQuestions=[0,4,2,10,19].map(i=>({q:questions[i][1],opts:questions[i][2],target:i}));
-const show=id=>$(id).classList.remove('hidden'), hide=id=>$(id).classList.add('hidden');
-function initFirebase(){if(!configured){alert('먼저 HTML 코드 상단의 FIREBASE_CONFIG를 본인의 Firebase 설정값으로 바꿔 주세요.');return false}if(!db){const app=initializeApp(FIREBASE_CONFIG);db=getDatabase(app)}return true}
-function clean(s){return String(s||'').replace(/[.#$\[\]/]/g,'').slice(0,24)}
-function randomCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-function playerInfo(){return {name:clean($('name').value.trim()),mbti:$('mbti').value,joinedAt:Date.now()}}
-function validProfile(){if(!$('name').value.trim()){alert('닉네임을 입력해 주세요.');return false}return true}
-$('joinToggle').onclick=()=>show('joinBox');
-$('createBtn').onclick=async()=>{if(!validProfile()||!initFirebase())return;const p=playerInfo();for(let i=0;i<8;i++){const code=randomCode(),r=await get(ref(db,'rooms/'+code));if(!r.exists()){roomId=code;mySlot='a';playerId='a';await set(ref(db,'rooms/'+code),{mode:$('mode').value,createdAt:Date.now(),phase:'lobby',players:{a:p}});enterRoom();return}}alert('방 생성에 실패했어요. 다시 시도해 주세요.')};
-$('joinBtn').onclick=async()=>{if(!validProfile()||!initFirebase())return;const code=$('roomInput').value.trim().toUpperCase();if(code.length!==6){alert('초대 코드 6자리를 입력해 주세요.');return}const rr=ref(db,'rooms/'+code),snap=await get(rr);if(!snap.exists()){alert('방을 찾을 수 없어요. 코드를 확인해 주세요.');return}const d=snap.val();if(d.players?.b){alert('이미 두 명이 참여한 방이에요.');return}if(d.phase!=='lobby'){alert('이미 시작된 게임이에요.');return}roomId=code;mySlot='b';playerId='b';await set(ref(db,`rooms/${code}/players/b`),playerInfo());enterRoom()};
-function enterRoom(){currentPhase='lobby';hide('setup');show('lobby');$('roomCode').textContent=roomId;if(unsubscribe)unsubscribe();unsubscribe=onValue(ref(db,'rooms/'+roomId),snap=>{roomData=snap.val();if(!roomData)return;renderLobby();if(roomData.phase==='personal'&&currentPhase==='lobby')beginPersonal();if(roomData.phase==='telepathy'&&currentPhase!=='telepathy')beginTelepathy();if(roomData.phase==='done'&&currentPhase!=='done')renderFinal();if(currentPhase==='waiting')watchProgress()})}
-function renderLobby(){const ps=roomData.players||{};$('players').innerHTML=['a','b'].map((s,i)=>{const p=ps[s];return `<div class="stat"><b>${i===0?'PLAYER 1':'PLAYER 2'} ${s===mySlot?'· 나':''}</b><div>${p?`${esc(p.name)} <span class="tag">${p.mbti}</span>`:'상대방 입장 대기 중'}</div></div>`}).join('');const ready=!!ps.a&&!!ps.b;$('startBtn').disabled=!(ready&&mySlot==='a');$('roomStatus').textContent=ready?'두 명 모두 입장했어요!':'상대방 기다리는 중';$('lobbyHint').textContent=ready?(mySlot==='a'?'방장이 게임을 시작할 수 있어요.':'방장이 시작하면 자동으로 이동해요.'):'상대방에게 초대 코드를 보내주세요.'}
-$('startBtn').onclick=async()=>{if(mySlot!=='a')return;await update(ref(db,'rooms/'+roomId),{phase:'personal',startedAt:Date.now()})};
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function beginPersonal(){currentPhase='personal';qIndex=0;hide('lobby');hide('waiting');hide('results');hide('telepathy');hide('final');show('game');loadQuestion()}
-function loadQuestion(){selected=null;const ans=roomData?.answers?.[mySlot]||{};while(qIndex<20&&ans[qIndex]!==undefined)qIndex++;if(qIndex>=20){showWaiting('개별 답변 완료!','상대방도 20개 질문을 마치면 텔레파시 미션이 열려요.');return}const q=questions[qIndex];$('phasePill').textContent='PERSONAL TEST';$('counter').textContent=`${qIndex+1} / 20`;$('bar').style.width=`${qIndex/20*100}%`;$('qCategory').textContent=q[0];$('qText').textContent=q[1];$('choices').innerHTML=q[2].map((x,i)=>`<button class="choice" data-i="${i}">${String.fromCharCode(65+i)}. ${x}</button>`).join('');$('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.i);$('choices').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));$('nextBtn').disabled=false;$('savedStatus').textContent='선택 완료!'});$('nextBtn').textContent=qIndex===19?'답변 제출':'다음 질문';$('nextBtn').disabled=true}
-$('nextBtn').onclick=async()=>{if(selected===null)return;await set(ref(db,`rooms/${roomId}/answers/${mySlot}/${qIndex}`),selected);qIndex++;const snap=await get(ref(db,'rooms/'+roomId));roomData=snap.val();if(qIndex>=20){await checkPersonalComplete()}else loadQuestion()};
-async function checkPersonalComplete(){const snap=await get(ref(db,'rooms/'+roomId));roomData=snap.val();const done=['a','b'].every(s=>Object.keys(roomData.answers?.[s]||{}).length>=20);if(done){await update(ref(db,'rooms/'+roomId),{phase:'telepathy'})}else showWaiting('나의 답변이 저장됐어요!','상대방이 20개 질문을 완료하면 텔레파시 미션이 시작됩니다.')}
-function showWaiting(title,msg){currentPhase='waiting';hide('game');show('waiting');$('waitingTitle').textContent=title;$('waitingText').textContent=msg;watchProgress()}
-function watchProgress(){const a=Object.keys(roomData?.answers?.a||{}).length,b=Object.keys(roomData?.answers?.b||{}).length;$('waitBar').style.width=`${(a+b)/40*100}%`;$('waitCount').textContent=`PLAYER 1 ${a}/20 · PLAYER 2 ${b}/20`;}
-function beginTelepathy(){currentPhase='telepathy';tIndex=0;hide('waiting');hide('game');hide('lobby');show('telepathy');loadTelepathy()}
-function loadTelepathy(){selected=null;const pred=roomData?.predictions?.[mySlot]||{};while(tIndex<5&&pred[tIndex]!==undefined)tIndex++;if(tIndex>=5){showWaiting('텔레파시 답변 완료!','상대방도 예측을 마치면 결과가 공개됩니다.');return}const q=teleQuestions[tIndex];$('teleCounter').textContent=`${tIndex+1} / 5`;$('teleBar').style.width=`${tIndex/5*100}%`;$('teleText').textContent=q.q;$('teleChoices').innerHTML=q.opts.map((x,i)=>`<button class="choice" data-i="${i}">${String.fromCharCode(65+i)}. ${x}</button>`).join('');$('teleChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.i);$('teleChoices').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));$('teleNext').disabled=false;$('teleStatus').textContent='예측 완료!'});$('teleNext').textContent=tIndex===4?'예측 제출':'다음 미션';$('teleNext').disabled=true}
-$('teleNext').onclick=async()=>{if(selected===null)return;await set(ref(db,`rooms/${roomId}/predictions/${mySlot}/${tIndex}`),selected);tIndex++;const snap=await get(ref(db,'rooms/'+roomId));roomData=snap.val();if(tIndex>=5){const complete=['a','b'].every(s=>Object.keys(roomData.predictions?.[s]||{}).length>=5);if(complete){await update(ref(db,'rooms/'+roomId),{phase:'done'})}else showWaiting('텔레파시 예측 완료!','상대방이 예측을 마치면 두 사람의 결과를 공개할게요.')}else loadTelepathy()};
-function dimensionScores(slot){const ans=roomData.answers?.[slot]||{};const mbti=roomData.players[slot].mbti;const keys=['E/I','S/N','T/F','J/P'];const desc=[mbti[0]==='E'?'외향 에너지':'내향 에너지',mbti[1]==='S'?'현실 감각':'가능성 탐색',mbti[2]==='T'?'논리 중심':'감정 공감',mbti[3]==='J'?'계획 선호':'유연한 흐름'];let counts=[0,0,0,0];Object.values(ans).forEach((v,i)=>{if(v===0||v===1)counts[i%4]++});return {keys,desc,counts}}
-function personalCopy(m){const words={E:'사람들과 에너지를 나누는 편',I:'혼자만의 시간으로 에너지를 채우는 편',S:'구체적인 경험과 현실을 중시하는 편',N:'새로운 가능성과 의미를 탐색하는 편',T:'논리와 기준을 바탕으로 판단하는 편',F:'사람의 마음과 가치를 고려하는 편',J:'계획과 정돈에서 안정감을 느끼는 편',P:'상황에 맞춘 유연함을 즐기는 편'}};
-function renderFinal(){currentPhase='done';hide('game');hide('waiting');hide('telepathy');hide('lobby');const a=roomData.players.a,b=roomData.players.b;const my=roomData.players[mySlot],other=roomData.players[mySlot==='a'?'b':'a'];const myAns=roomData.answers[mySlot]||{},otherAns=roomData.answers[mySlot==='a'?'b':'a']||{};const same=questions.reduce((n,q,i)=>n+(myAns[i]===otherAns[i]?1:0),0);const tele=teleQuestions.reduce((n,q,i)=>n+((roomData.predictions?.[mySlot]?.[i]===otherAns[q.target])?1:0),0);const score=Math.round((same/20*65)+(tele/5*35));const dim=dimensionScores(mySlot);const labels=['데이트 탐험','마음 읽기','위기 탈출','생활 리듬','미래 설계'];const blocks=labels.map((l,i)=>{const start=i*4;const n=[0,1,2,3].filter(j=>myAns[start+j]===otherAns[start+j]).length;return `<div class="stat"><div class="row between"><b>${l}</b><strong>${n*25}점</strong></div><div class="meter"><i style="width:${n*25}%"></i></div></div>`}).join('');const teleRows=teleQuestions.map((q,i)=>{const correct=roomData.predictions?.[mySlot]?.[i]===otherAns[q.target];return `<div class="stat"><b>${i+1}. ${q.q}</b><p class="small">내 예측: ${esc(q.opts[roomData.predictions?.[mySlot]?.[i]??0])}</p><p class="small">상대 실제 답: ${esc(questions[q.target][2][otherAns[q.target]??0])}</p><span class="tag">${correct?'예측 성공':'아쉽게 빗나갔어요'}</span></div>`}).join('');$('final').innerHTML=`<div class="card"><div style="text-align:center"><div class="pill">YOUR PERSONAL REPORT</div><div style="font-size:42px;margin:12px">🌷</div><h2>${esc(my.name)}님의 개별 리포트</h2><div class="score">${esc(my.mbti)}</div><p class="muted">${esc(my.name)}님의 선택과 MBTI를 바탕으로 한 재미있는 성향 리포트</p></div><div class="divider"></div><h3>나의 MBTI 선호 지표</h3><div class="stack">${my.mbti.split('').map((x,i)=>`<div class="stat"><b>${['에너지 방향','정보 인식','판단 기준','생활 방식'][i]}</b><p style="margin:5px 0">${x} 성향 · ${({'E':'사람들과 교류하며 활력을 얻는 경향','I':'혼자 생각하고 충전하는 경향','S':'경험과 구체적인 정보를 중시하는 경향','N':'가능성과 큰 그림을 중시하는 경향','T':'논리와 일관성을 중시하는 경향','F':'가치와 사람의 감정을 고려하는 경향','J':'계획과 예측 가능성을 선호하는 경향','P':'유연성과 선택의 여지를 선호하는 경향'})[x]}</p></div>`).join('')}</div><div class="divider"></div><h3>나의 선택 스타일</h3><p class="muted">20개 질문 중 선택한 답변을 바탕으로 나의 관계 선호를 돌아보세요. MBTI 지표와 개별 선택은 서로 다른 정보를 보여줘요.</p><div class="resultgrid"><div class="stat"><strong>${Object.values(myAns).filter(v=>v===0).length}</strong><div class="small">첫 번째 선택</div></div><div class="stat"><strong>${Object.values(myAns).filter(v=>v===3).length}</strong><div class="small">네 번째 선택</div></div></div><div class="divider"></div><h3>우리의 관계 리포트</h3><div style="text-align:center;padding:12px"><div class="score">${score}<span style="font-size:18px">점</span></div><b>${score>=85?'마음이 잘 통하는 찰떡 케미':score>=65?'서로를 알아가는 성장 케미':'다름을 발견하는 탐험 케미'}</b><p class="muted small">답변 일치도와 텔레파시 예측을 반영한 게임 점수</p></div><div class="stack">${blocks}</div><div class="divider"></div><h3>텔레파시 미션 결과</h3><div class="stat"><div class="score" style="font-size:36px">${tele}/5</div><b>상대방 마음 읽기 성공</b></div><div class="stack" style="margin-top:10px">${teleRows}</div><div class="notice" style="margin-top:14px">이 점수는 두 사람의 실제 궁합이나 관계의 미래를 판정하지 않아요. 서로의 선택을 비교하고 대화를 시작하기 위한 놀이 결과예요.</div><div class="btnrow" style="margin-top:16px"><button id="shareBtn">결과 링크 공유</button><button class="secondary" id="reloadBtn">결과 새로고침</button></div></div>`;show('final');$('shareBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('?')[0]+'?room='+roomId);alert('게임 링크를 복사했어요!')}catch(e){alert('주소창의 링크를 직접 복사해 주세요.')}};$('reloadBtn').onclick=()=>location.reload()}
-// 방 링크로 바로 들어오는 대신 초대 코드를 입력하도록 안내합니다.
-const params=new URLSearchParams(location.search);if(params.get('room')){$('roomInput').value=params.get('room').toUpperCase();show('joinBox')}
+
+const teleIndices=[0,4,2,10,19];
+const teleQuestions=teleIndices.map(i=>questions[i]);
+
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function roomRef(){return ref(db,"rooms/"+roomId)}
+function ownPath(path){return ref(db,`rooms/${roomId}/${path}/${slot}`)}
+function profile(){return{name:$("name").value.trim().slice(0,12),mbti:$("mbti").value,uid}}
+function valid(){if(!$("name").value.trim()){alert("닉네임을 입력해 주세요.");return false}return true}
+function setScreen(screen){
+["setup","room","game","complete","results"].forEach(hide);
+show(screen);
+}
+
+async function authenticate(){
+if(auth.currentUser){uid=auth.currentUser.uid;return}
+const cred=await signInAnonymously(auth);
+uid=cred.user.uid;
+}
+
+async function createRoom(){
+if(!valid())return;
+try{
+await authenticate();
+let made=false;
+for(let i=0;i<10;i++){
+const c=code(),r=ref(db,"rooms/"+c),s=await get(r);
+if(s.exists())continue;
+roomId=c;slot="a";
+const p=profile();
+await set(r,{
+mode:$("mode").value,
+createdAt:Date.now(),
+players:{a:{uid,name:p.name,mbti:p.mbti},b:null},
+answers:{a:{},b:{}},
+predictions:{a:{},b:{}},
+progress:{a:{personal:false,telepathy:false},b:{personal:false,telepathy:false}}
+});
+made=true;break;
+}
+if(!made)throw Error("방 코드를 만들지 못했어요.");
+saveSession();watchRoom();setScreen("room");
+}catch(e){alert("방 생성 오류: "+e.message)}
+}
+
+async function joinRoom(){
+if(!valid())return;
+await authenticate();
+const c=$("roomInput").value.trim().toUpperCase();
+if(!/^[A-Z0-9]{6}$/.test(c)){alert("초대 코드 6자리를 확인해 주세요.");return}
+try{
+roomId=c;slot="b";
+const p=profile();
+const playerRef=ref(db,`rooms/${c}/players/b`);
+const existing=await get(playerRef);
+if(existing.exists()&&existing.val().uid!==uid){
+alert("이미 두 명이 참여한 방이에요.");return
+}
+if(!existing.exists()){
+await set(playerRef,{uid,name:p.name,mbti:p.mbti});
+}
+const snap=await get(ref(db,"rooms/"+c));
+if(!snap.exists()){alert("방을 찾을 수 없어요.");return}
+if(snap.val().players?.a?.uid===uid){
+alert("방을 만든 기기에서는 초대 링크로 참여할 수 없어요.");return
+}
+saveSession();watchRoom();setScreen("room");
+}catch(e){alert("입장 오류: "+e.message)}
+}
+
+function saveSession(){
+localStorage.setItem("loveMatchSession",JSON.stringify({roomId,slot}));
+}
+
+async function resumeSession(){
+try{
+await authenticate();
+const s=JSON.parse(localStorage.getItem("loveMatchSession")||"null");
+if(!s)return;
+roomId=s.roomId;slot=s.slot;
+const snap=await get(roomRef());
+if(!snap.exists()||snap.val().players?.[slot]?.uid!==uid){
+localStorage.removeItem("loveMatchSession");return
+}
+watchRoom();setScreen("room");
+}catch(e){console.warn(e)}
+}
+
+function watchRoom(){
+if(unsubscribe)unsubscribe();
+unsubscribe=onValue(roomRef(),snap=>{
+if(!snap.exists())return;
+roomData=snap.val();
+renderRoom();
+if(! $("game").classList.contains("hidden"))return;
+if(! $("complete").classList.contains("hidden"))renderCompletion();
+});
+}
+
+function renderRoom(){
+$("roomCode").textContent=roomId;
+$("roomMode").textContent=roomData.mode+" 모드";
+const p=roomData.players||{};
+$("roomPlayers").innerHTML=["a","b"].map((s,i)=>{
+const x=p[s],pr=roomData.progress?.[s]||{};
+return `<div class="stat">
+<div class="row"><b>PLAYER ${i+1}</b><span class="pill">${x?"참여 완료":"참여 대기"}</span></div>
+<div>${x?safe(x.name)+" · "+safe(x.mbti):"초대를 기다리고 있어요."}</div>
+<div class="muted small">${pr.personal&&pr.telepathy?"모든 미션 완료":pr.personal?"개인 질문 완료 · 텔레파시 미션 대기": "게임 진행 전 또는 진행 중"}</div>
+</div>`;
+}).join("");
+}
+
+$("createBtn").onclick=createRoom;
+$("showJoin").onclick=()=>show("joinBox");
+$("joinBtn").onclick=joinRoom;
+
+$("copyInvite").onclick=async()=>{
+const url=location.origin+location.pathname+"?room="+roomId;
+try{await navigator.clipboard.writeText(url);alert("초대 링크를 복사했어요!")}
+catch{prompt("초대 링크를 복사해 주세요.",url)}
+};
+$("copyCode").onclick=async()=>{
+try{await navigator.clipboard.writeText(roomId);alert("초대 코드를 복사했어요!")}
+catch{prompt("초대 코드를 복사해 주세요.",roomId)}
+};
+
+$("continueBtn").onclick=startMyGame;
+$("checkResultBtn").onclick=checkResults;
+$("leaveBtn").onclick=()=>{setScreen("room");alert("진행 상황은 자동 저장됐어요. 다음에 다시 접속해 주세요.")};
+$("toRoom").onclick=()=>setScreen("room");
+
+async function startMyGame(){
+const snap=await get(roomRef());
+roomData=snap.val();
+if(!roomData.players?.[slot]){alert("게임방 참여 정보를 찾을 수 없어요.");return}
+answers=roomData.answers?.[slot]||{};
+predictions=roomData.predictions?.[slot]||{};
+if(roomData.progress?.[slot]?.personal){
+startTelepathy();return
+}
+phase="personal";
+index=firstMissing(answers,20);
+setScreen("game");loadQuestion();
+}
+
+function firstMissing(obj,total){
+for(let i=0;i<total;i++)if(obj[i]===undefined&&obj[String(i)]===undefined)return i;
+return total;
+}
+
+function loadQuestion(){
+if(index>=20){finishPersonal();return}
+selected=answers[index]??null;
+$("phaseLabel").textContent="MY PERSONAL TEST";
+$("counter").textContent=`${index+1} / 20`;
+$("bar").style.width=(index/20*100)+"%";
+$("category").textContent=questions[index][0];
+$("question").textContent=questions[index][1];
+$("choices").innerHTML=questions[index][2].map((x,i)=>
+`<button class="choice ${selected===i?"selected":""}" data-i="${i}">${"ABCD"[i]}. ${safe(x)}</button>`
+).join("");
+$("choices").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+selected=Number(b.dataset.i);
+$("choices").querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===b));
+$("nextBtn").disabled=false;
+$("saveStatus").textContent="선택 완료";
+});
+$("nextBtn").disabled=selected===null;
+$("nextBtn").textContent=index===19?"답변 완료":"다음 질문";
+}
+
+$("nextBtn").onclick=async()=>{
+if(selected===null)return;
+try{
+await set(ref(db,`rooms/${roomId}/answers/${slot}/${index}`),selected);
+answers[index]=selected;
+index++;
+if(index>=20)await finishPersonal();
+else loadQuestion();
+}catch(e){alert("답변 저장 오류: "+e.message)}
+};
+
+async function finishPersonal(){
+await update(ref(db,`rooms/${roomId}/progress/${slot}`),{personal:true});
+roomData=(await get(roomRef())).val();
+startTelepathy();
+}
+
+function startTelepathy(){
+phase="telepathy";
+predictions=roomData.predictions?.[slot]||{};
+index=firstMissing(predictions,5);
+setScreen("game");
+loadTelepathy();
+}
+
+function loadTelepathy(){
+if(index>=5){finishTelepathy();return}
+selected=predictions[index]??null;
+const target=teleIndices[index];
+$("phaseLabel").textContent="TELEPATHY MISSION";
+$("counter").textContent=`${index+1} / 5`;
+$("bar").style.width=(index/5*100)+"%";
+$("category").textContent="상대방의 실제 답변을 예상해 보세요";
+$("question").textContent=questions[target][1];
+$("choices").innerHTML=questions[target][2].map((x,i)=>
+`<button class="choice ${selected===i?"selected":""}" data-i="${i}">${"ABCD"[i]}. ${safe(x)}</button>`
+).join("");
+$("choices").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+selected=Number(b.dataset.i);
+$("choices").querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x===b));
+$("nextBtn").disabled=false;
+$("saveStatus").textContent="예측 선택 완료";
+});
+$("nextBtn").disabled=selected===null;
+$("nextBtn").textContent=index===4?"예측 완료":"다음 미션";
+}
+
+$("nextBtn").addEventListener("click",async()=>{
+if(phase!=="telepathy"||selected===null)return;
+try{
+await set(ref(db,`rooms/${roomId}/predictions/${slot}/${index}`),selected);
+predictions[index]=selected;
+index++;
+if(index>=5)await finishTelepathy();
+else loadTelepathy();
+}catch(e){alert("예측 저장 오류: "+e.message)}
+});
+
+async function finishTelepathy(){
+await update(ref(db,`rooms/${roomId}/progress/${slot}`),{telepathy:true});
+roomData=(await get(roomRef())).val();
+setScreen("complete");
+renderCompletion();
+}
+
+function renderCompletion(){
+if(!roomData)return;
+const p=roomData.progress||{};
+const mine=p[slot]||{};
+const other=p[slot==="a"?"b":"a"]||{};
+const both=mine.personal&&mine.telepathy&&other.personal&&other.telepathy;
+$("completeText").textContent=both?
+"두 사람 모두 미션을 완료했어요! 최종 결과를 확인해 보세요.":
+"내 답변은 안전하게 저장됐어요. 상대방이 완료하면 결과가 열립니다.";
+$("completeBar").style.width=both?"100%":(mine.personal&&mine.telepathy?"50%":"15%");
+$("completeStatus").textContent=both?"두 사람 모두 완료!":"상대방의 완료를 기다리는 중";
+if(both)show("results");
+}
+
+async function checkResults(){
+const snap=await get(roomRef());roomData=snap.val();
+const p=roomData.progress||{};
+const done=["a","b"].every(s=>p[s]?.personal&&p[s]?.telepathy);
+if(!done){alert("두 사람 모두 게임을 완료하면 결과를 확인할 수 있어요.");setScreen("room");return}
+renderResults();
+}
+
+function renderResults(){
+const a=roomData.players.a,b=roomData.players.b;
+const aa=roomData.answers.a||{},bb=roomData.answers.b||{};
+const ap=roomData.predictions.a||{},bp=roomData.predictions.b||{};
+const same=questions.reduce((n,q,i)=>n+(Number(aa[i])===Number(bb[i])?1:0),0);
+const teleA=teleIndices.reduce((n,q,i)=>n+(Number(ap[i])===Number(bb[q])?1:0),0);
+const teleB=teleIndices.reduce((n,q,i)=>n+(Number(bp[i])===Number(aa[q])?1:0),0);
+const tele=teleA+teleB;
+const score=Math.round((same/20*65)+(tele/10*35));
+const labels=["데이트 탐험","마음 읽기","위기 탈출","생활 리듬","미래 설계"];
+const sections=labels.map((name,i)=>{
+let count=0;
+for(let j=i*4;j<i*4+4;j++)if(Number(aa[j])===Number(bb[j]))count++;
+return `<div class="stat">
+<div class="row"><b>${name}</b><strong>${count}/4</strong></div>
+<div class="meter"><i style="width:${count*25}%"></i></div>
+</div>`;
+}).join("");
+const teleHtml=teleIndices.map((q,i)=>{
+const x=Number(ap[i]),y=Number(bb[q]),z=Number(bp[i]),w=Number(aa[q]);
+return `<div class="stat">
+<b>미션 ${i+1}</b>
+<p class="small">${safe(a.name)}의 예측: ${"ABCD"[x]} · ${x===y?"성공":"아쉬워요"}</p>
+<p class="small">${safe(b.name)}의 예측: ${"ABCD"[z]} · ${z===w?"성공":"아쉬워요"}</p>
+</div>`;
+}).join("");
+$("results").innerHTML=`
+<div class="card center">
+<span class="pill">YOUR LOVE MATCH REPORT</span>
+<div style="font-size:40px;margin:12px">💗</div>
+<h2>${safe(a.name)} & ${safe(b.name)}</h2>
+<div class="score">${score}<span style="font-size:19px">점</span></div>
+<b>${score>=85?"찰떡 케미":score>=65?"성장하는 케미":"서로를 알아가는 케미"}</b>
+<p class="muted">두 사람의 답변 일치도와 텔레파시 예측 결과</p>
+<div class="divider"></div>
+<div class="grid">
+<div class="stat"><b>PLAYER 1</b><div class="score" style="font-size:27px">${safe(a.mbti)}</div><span>${safe(a.name)}</span></div>
+<div class="stat"><b>PLAYER 2</b><div class="score" style="font-size:27px">${safe(b.mbti)}</div><span>${safe(b.name)}</span></div>
+</div>
+<div class="divider"></div>
+<h3>우리의 답변 일치도</h3>
+<div class="score">${same}/20</div>
+<p class="muted">20개 질문 중 같은 선택을 한 문항</p>
+<div class="stack" style="text-align:left">${sections}</div>
+<div class="divider"></div>
+<h3>텔레파시 미션</h3>
+<div class="score">${tele}/10</div>
+<p class="muted">두 사람이 서로의 답을 맞힌 횟수</p>
+<div class="stack" style="text-align:left">${teleHtml}</div>
+<div class="notice" style="text-align:left;margin-top:16px">
+이 점수는 실제 궁합이나 관계의 미래를 판정하는 결과가 아니에요. 서로의 취향과 생각을 알아가는 재미있는 대화의 시작으로 활용해 주세요.
+</div>
+<div class="btnrow">
+<button id="shareResult">결과 링크 복사</button>
+<button id="backRoom" class="secondary">게임방</button>
+</div>
+</div>`;
+setScreen("results");
+show("results");
+$("shareResult").onclick=async()=>{
+const url=location.origin+location.pathname+"?room="+roomId;
+try{await navigator.clipboard.writeText(url);alert("결과 링크를 복사했어요!")}
+catch{prompt("링크를 복사해 주세요.",url)}
+};
+$("backRoom").onclick=()=>setScreen("room");
+}
+
+$("resumeBtn").onclick=resumeSession;
+$("toRoom").onclick=()=>setScreen("room");
+
+const params=new URLSearchParams(location.search);
+if(params.get("room")){
+$("roomInput").value=params.get("room").toUpperCase();
+show("joinBox");
+}
+
+onAuthStateChanged(auth,async user=>{
+if(user){
+uid=user.uid;
+const s=localStorage.getItem("loveMatchSession");
+if(s)show("resumeBox");
+}
+});
 </script>
-</body></html>
+</body>
+</html>
