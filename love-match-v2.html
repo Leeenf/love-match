@@ -478,7 +478,7 @@ $("completeText").textContent=both?
 "내 답변은 안전하게 저장됐어요. 상대방이 완료하면 결과가 열립니다.";
 $("completeBar").style.width=both?"100%":(mine.personal&&mine.telepathy?"50%":"15%");
 $("completeStatus").textContent=both?"두 사람 모두 완료!":"상대방의 완료를 기다리는 중";
-if(both)show("results");
+if(both)renderResults();
 }
 
 async function checkResults(){
