@@ -403,7 +403,7 @@ $("nextBtn").textContent=index===19?"답변 완료":"다음 질문";
 }
 
 $("nextBtn").onclick=async()=>{
-if(selected===null)return;
+if(phase!=="personal"||selected===null)return;
 try{
 await set(ref(db,`rooms/${roomId}/answers/${slot}/${index}`),selected);
 answers[index]=selected;
